@@ -1,0 +1,43 @@
+{
+  "appId": "jo.edu.alhamidiya.schoolbell",
+  "productName": "SchoolBell",
+  "copyright": "برمجة وتصميم طلاب العاشر والأستاذ بسام المساعيد – مدرسة الحميدية الثانوية للبنين",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/assets/aistudio/*.gif",
+    "!dist/assets/aistudio/*.webp",
+    "!dist/assets/aistudio/file_0000000002a4821086f89e8481274348_b5aa9795.png",
+    "dist-electron/**/*",
+    "electron/**/*",
+    "package.json",
+    "!**/node_modules/**/*"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "requestedExecutionLevel": "asInvoker",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "SchoolBell-${version}-Win7-x64.exe"
+  },
+  "nsis": {
+    "artifactName": "SchoolBell-${version}-Win7-x64-Setup.exe",
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "SchoolBell - مدرسة الحميدية"
+  },
+  "electronVersion": "22.3.27"
+}

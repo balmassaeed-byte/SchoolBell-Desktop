@@ -1,0 +1,8 @@
+{
+  "name": "SchoolBell – SMART SCHOOL BELL",
+  "description": "الجرس الإلكتروني الذكي – مدرسة الحميدية الثانوية للبنين | نظام إدارة الجدول المدرسي والجرس التلقائي",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

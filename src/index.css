@@ -1,0 +1,889 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-arabic: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --font-digits: 'JetBrains Mono', 'Consolas', monospace;
+    --glow-intensity: 1;
+    --anim-speed: 1;
+  }
+
+  body {
+    font-family: var(--font-arabic);
+    overflow-x: hidden;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.88),
+      0 0 calc(8px * var(--glow-intensity, 1)) rgba(255, 255, 255, 0.52),
+      0 0 calc(15px * var(--glow-intensity, 1)) rgba(125, 211, 252, 0.36);
+  }
+
+  input,
+  select,
+  textarea,
+  option {
+    text-shadow: none;
+  }
+}
+
+.font-digits {
+  font-family: var(--font-digits);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.88),
+    0 0 calc(10px * var(--glow-intensity, 1)) rgba(255, 255, 255, 0.45),
+    0 0 calc(18px * var(--glow-intensity, 1)) currentColor;
+}
+
+.led-clock-screen {
+  background: linear-gradient(180deg, #020617 0%, #062823 52%, #020617 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.65);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.92),
+    0 0 14px rgba(16, 185, 129, 0.35);
+}
+
+.flip-digit-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.35rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: 0.6rem;
+  font-size: 2.35rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 48%, #020617 52%, #172554 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.72);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.flip-digit-tile::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(2, 6, 23, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+.analog-dial-svg {
+  width: 92px;
+  height: 92px;
+}
+
+/* 3D Glossy Royal Blue Glass Panel */
+.royal-glass-panel {
+  background: linear-gradient(180deg, rgba(16, 62, 148, 0.92) 0%, rgba(7, 29, 78, 0.96) 55%, rgba(11, 45, 114, 0.94) 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 8, 28, 0.62),
+    inset 0 2px 3px rgba(147, 197, 253, 0.55),
+    inset 0 -3px 6px rgba(2, 10, 32, 0.8),
+    0 0 calc(16px * var(--glow-intensity)) rgba(56, 189, 248, 0.34);
+  border: 2px solid rgba(245, 195, 75, 0.92);
+}
+
+/* Metallic Gold 3D Bevel Frame */
+.gold-bevel-frame {
+  background: linear-gradient(135deg, #fff3b0 0%, #f5b935 28%, #d48806 52%, #ffe07d 76%, #b4690e 100%);
+  padding: 2.5px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    0 0 calc(14px * var(--glow-intensity)) rgba(251, 191, 36, 0.45);
+}
+
+/* Metallic Gold 3D Embossed Arabic Text with living shine sweep */
+.metallic-gold-text {
+  background: linear-gradient(
+    115deg,
+    #f59e0b 0%,
+    #fef08a 24%,
+    #ffffff 36%,
+    #fde047 50%,
+    #f59e0b 68%,
+    #fef9c3 84%,
+    #fde047 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.92));
+  animation: text-shine-sweep calc(4.2s / var(--anim-speed, 1)) linear infinite;
+}
+
+/* Special prominent Metallic Gold styling for Prof. Bassam Al-Masaeed */
+.bassam-metallic-gold {
+  background: linear-gradient(
+    115deg,
+    #f59e0b 0%,
+    #fef9c3 22%,
+    #ffffff 36%,
+    #fde047 52%,
+    #f59e0b 70%,
+    #fef08a 86%,
+    #fde047 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  font-weight: 900;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
+  animation: text-shine-sweep calc(3.6s / var(--anim-speed, 1)) linear infinite;
+}
+
+/* Glossy Luminous Silver-White Text with smooth specular shimmer */
+.shiny-silver-text {
+  background: linear-gradient(
+    115deg,
+    #e2e8f0 0%,
+    #ffffff 24%,
+    #bae6fd 38%,
+    #ffffff 52%,
+    #fef9c3 66%,
+    #ffffff 82%,
+    #e2e8f0 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 calc(8px * var(--glow-intensity, 1)) rgba(186, 230, 253, 0.45);
+  animation: text-shine-sweep calc(4.8s / var(--anim-speed, 1)) linear infinite;
+}
+
+/* Glossy 3D Gold Plaque */
+.gold-plaque-3d {
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 48%, #d97706 52%, #fbbf24 100%);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 2px 2px rgba(255, 255, 255, 0.78),
+    inset 0 -3px 4px rgba(120, 53, 15, 0.65);
+  border: 2px solid #fef3c7;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 8px rgba(255, 250, 205, 0.85);
+}
+
+/* Glossy 3D Button */
+.glossy-nav-btn {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 44%, #0f2d73 50%, #1e40af 100%);
+  box-shadow:
+    0 6px 16px rgba(0, 8, 28, 0.65),
+    inset 0 2px 3px rgba(191, 219, 254, 0.75),
+    inset 0 -3px 5px rgba(4, 15, 45, 0.85);
+  border: 2.5px solid #f5c34b;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+.glossy-nav-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 10px 24px rgba(0, 8, 28, 0.8),
+    0 0 calc(18px * var(--glow-intensity)) rgba(251, 191, 36, 0.65),
+    inset 0 2px 4px rgba(255, 255, 255, 0.85);
+}
+
+.glossy-nav-btn.active {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 45%, #172554 52%, #2563eb 100%);
+  border-color: #fef08a;
+  box-shadow:
+    0 0 calc(20px * var(--glow-intensity)) rgba(250, 204, 21, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+/* Glossy 3D Grade Card Sheen */
+.grade-card-3d {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+}
+
+.grade-card-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 4%;
+  right: 4%;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none;
+}
+
+.grade-card-3d::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: 0;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-220%) skewX(-20deg);
+  animation: card-sheen-loop calc(6.5s / var(--anim-speed, 1)) ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.grade-card-3d:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.grade-card-3d:hover::after {
+  transform: translateX(280%) skewX(-20deg);
+}
+
+@keyframes text-shine-sweep {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+@keyframes card-sheen-loop {
+  0%, 72% {
+    transform: translateX(-220%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-20deg);
+  }
+}
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-3d {
+  will-change: transform;
+  animation: float-3d calc(3.6s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes hourglass-motion {
+  0%, 100% {
+    transform: translateY(-6px) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(2.5deg);
+  }
+}
+
+.animate-hourglass-motion {
+  will-change: transform;
+  transform-origin: 50% 50%;
+  animation: hourglass-motion calc(3.2s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes flag-breeze-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+.animate-flag-float {
+  will-change: transform;
+  animation: flag-breeze-float calc(3.4s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes icon-bob {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+.animate-icon-bob {
+  will-change: transform;
+  animation: icon-bob calc(3.1s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.13) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+.animate-star-twinkle {
+  will-change: transform, opacity;
+  animation: star-twinkle calc(2.8s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes backlight-breathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+.animate-backlight-breathe {
+  will-change: opacity;
+  animation: backlight-breathe calc(3.2s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes pulse-glow-ring {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-glow {
+  will-change: transform, opacity;
+  animation: pulse-glow-ring calc(2s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes bell-idle-sway {
+  0%, 100% {
+    transform: rotate(-8.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(8.5deg) translateY(-2px);
+  }
+}
+
+@keyframes bell-ring-shake {
+  0%, 100% {
+    transform: rotate(0deg) scale(1.06);
+  }
+  15% {
+    transform: rotate(16deg) scale(1.08);
+  }
+  30% {
+    transform: rotate(-16deg) scale(1.08);
+  }
+  45% {
+    transform: rotate(13deg) scale(1.07);
+  }
+  60% {
+    transform: rotate(-13deg) scale(1.07);
+  }
+  75% {
+    transform: rotate(8deg) scale(1.06);
+  }
+  90% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+.animate-bell-sway {
+  will-change: transform;
+  transform-origin: 50% 8%;
+  animation: bell-idle-sway calc(2.4s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+.animate-bell-ring {
+  will-change: transform;
+  transform-origin: 50% 8%;
+  animation: bell-ring-shake 0.5s ease-in-out infinite;
+}
+
+@keyframes title-aura-flash {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  55% {
+    opacity: 0.45;
+    transform: scale(1.0);
+  }
+  75% {
+    opacity: 0.98;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes title-inner-pulse {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  35% {
+    opacity: 0.56;
+  }
+  55% {
+    opacity: 0.14;
+  }
+  75% {
+    opacity: 0.48;
+  }
+}
+
+@keyframes title-beam-sweep {
+  0%, 28% {
+    transform: translateX(-230%) skewX(-22deg);
+  }
+  72%, 100% {
+    transform: translateX(310%) skewX(-22deg);
+  }
+}
+
+@keyframes title-sparkle-glint {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.45) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.25) rotate(45deg);
+  }
+  70% {
+    opacity: 0.3;
+    transform: scale(0.65) rotate(90deg);
+  }
+}
+
+.hero-title-aura {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(254, 240, 138, 0.85) 0%,
+    rgba(251, 191, 36, 0.55) 36%,
+    rgba(56, 189, 248, 0.48) 60%,
+    transparent 80%
+  );
+  will-change: transform, opacity;
+  animation: title-aura-flash calc(2.1s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+.hero-title-flash {
+  border-color: rgba(254, 240, 138, 0.98);
+}
+
+.hero-title-flash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(254, 240, 138, 0.55) 38%,
+    rgba(56, 189, 248, 0.25) 68%,
+    transparent 88%
+  );
+  pointer-events: none;
+  will-change: opacity;
+  animation: title-inner-pulse calc(2.1s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+.hero-title-flash::after {
+  content: '';
+  position: absolute;
+  top: -55%;
+  left: 0;
+  width: 44%;
+  height: 210%;
+  background: linear-gradient(
+    110deg,
+    transparent 12%,
+    rgba(255, 255, 255, 0.68) 50%,
+    transparent 88%
+  );
+  transform: translateX(-230%) skewX(-22deg);
+  pointer-events: none;
+  will-change: transform;
+  animation: title-beam-sweep calc(2.5s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+.hero-title-sparkle {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle, #ffffff 15%, #fef08a 58%, transparent 78%);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: title-sparkle-glint calc(2.2s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metallic-gold-text,
+  .bassam-metallic-gold,
+  .shiny-silver-text,
+  .grade-card-3d::after,
+  .animate-float-3d,
+  .animate-hourglass-motion,
+  .animate-flag-float,
+  .animate-icon-bob,
+  .animate-star-twinkle,
+  .animate-backlight-breathe,
+  .animate-pulse-glow,
+  .animate-bell-sway,
+  .animate-bell-ring,
+  .hero-title-aura,
+  .hero-title-flash::before,
+  .hero-title-flash::after,
+  .hero-title-sparkle {
+    animation: none !important;
+  }
+}
+
+/* Print Styles for Weekly Schedules & Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+  .metallic-gold-text,
+  .bassam-metallic-gold,
+  .shiny-silver-text {
+    color: #000000 !important;
+    background: none !important;
+    filter: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-panel {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ============================================================================
+ * Responsive Desktop Screen Fit (1280x720, 1366x768, 1440x900, 1920x1080)
+ * Ensures header, timers, all 9 grade cards, nav bar & footer remain 100% visible.
+ * ============================================================================ */
+.desktop-main-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 195, 75, 0.55) rgba(7, 29, 78, 0.35);
+}
+
+.desktop-main-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.desktop-main-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 29, 78, 0.35);
+  border-radius: 9999px;
+}
+
+.desktop-main-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 195, 75, 0.6);
+  border-radius: 9999px;
+}
+
+.hero-flag-img {
+  width: 118px;
+  height: 118px;
+}
+
+.hero-bell-img {
+  width: 134px;
+  height: 134px;
+}
+
+.hourglass-lg {
+  width: 128px;
+  height: 172px;
+}
+
+.hourglass-md {
+  width: 100px;
+  height: 136px;
+}
+
+.coffee-cup-box {
+  width: 86px;
+  height: 76px;
+}
+
+.grad-ornament-svg {
+  width: 158px;
+  height: 108px;
+}
+
+.nav-icon-img {
+  width: 42px;
+  height: 42px;
+}
+
+.grade-subject-icon {
+  width: 46px;
+  height: 46px;
+}
+
+@media (min-width: 1024px) {
+  .hero-flag-img {
+    width: 140px;
+    height: 140px;
+  }
+  .hero-bell-img {
+    width: 158px;
+    height: 158px;
+  }
+  .hourglass-lg {
+    width: 148px;
+    height: 198px;
+  }
+  .hourglass-md {
+    width: 114px;
+    height: 154px;
+  }
+  .coffee-cup-box {
+    width: 100px;
+    height: 88px;
+  }
+  .grad-ornament-svg {
+    width: 184px;
+    height: 124px;
+  }
+  .nav-icon-img {
+    width: 46px;
+    height: 46px;
+  }
+  .grade-subject-icon {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 920px) {
+  .desktop-container {
+    gap: 0.45rem !important;
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+  }
+  .hero-flag-img {
+    width: 110px;
+    height: 110px;
+  }
+  .hero-bell-img {
+    width: 124px;
+    height: 124px;
+  }
+  .hero-title-plaque {
+    padding: 0.35rem 1.75rem !important;
+  }
+  .hero-title-text {
+    font-size: 1.65rem !important;
+  }
+  .hero-motto-plaque {
+    padding: 0.18rem 1.25rem !important;
+  }
+  .hero-motto-text {
+    font-size: 0.98rem !important;
+  }
+  .home-stack {
+    gap: 0.5rem !important;
+  }
+  .clock-card-box {
+    padding: 0.45rem 2rem !important;
+  }
+  .clock-digits-text {
+    font-size: 2.85rem !important;
+  }
+  .timer-card-box {
+    padding: 0.55rem 1.15rem !important;
+  }
+  .timer-period-digits {
+    font-size: 2.95rem !important;
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .timer-break-digits {
+    font-size: 2.55rem !important;
+  }
+  .hourglass-lg {
+    width: 116px;
+    height: 156px;
+  }
+  .hourglass-md {
+    width: 92px;
+    height: 124px;
+  }
+  .coffee-cup-box {
+    width: 78px;
+    height: 68px;
+  }
+  .grad-ornament-svg {
+    width: 146px;
+    height: 98px;
+  }
+  .grades-stack {
+    gap: 0.45rem !important;
+    margin-top: 0.1rem !important;
+  }
+  .grade-card-btn {
+    padding: 0.45rem 0.7rem !important;
+  }
+  .grade-subject-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .nav-icon-img {
+    width: 38px;
+    height: 38px;
+  }
+  .desktop-nav-btn {
+    padding: 0.375rem 0.75rem !important;
+  }
+  .desktop-nav-label {
+    font-size: 0.96rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 790px) {
+  .desktop-container {
+    gap: 0.28rem !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+  .hero-flag-img {
+    width: 86px;
+    height: 86px;
+  }
+  .hero-bell-img {
+    width: 96px;
+    height: 96px;
+  }
+  .hero-title-plaque {
+    padding: 0.22rem 1.4rem !important;
+  }
+  .hero-title-text {
+    font-size: 1.38rem !important;
+  }
+  .hero-motto-plaque {
+    padding: 0.12rem 1rem !important;
+  }
+  .hero-motto-text {
+    font-size: 0.85rem !important;
+  }
+  .home-stack {
+    gap: 0.32rem !important;
+  }
+  .clock-card-box {
+    padding: 0.28rem 1.35rem !important;
+    border-radius: 22px !important;
+  }
+  .clock-digits-text {
+    font-size: 2.25rem !important;
+  }
+  .flip-digit-tile {
+    min-width: 2rem !important;
+    padding: 0.14rem 0.4rem !important;
+    font-size: 1.95rem !important;
+  }
+  .analog-dial-svg {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .clock-date-text {
+    font-size: 0.76rem !important;
+    margin-top: 0.12rem !important;
+  }
+  .timer-card-box {
+    padding: 0.4rem 0.95rem !important;
+    border-radius: 20px !important;
+  }
+  .timer-card-title {
+    font-size: 0.92rem !important;
+  }
+  .timer-period-digits {
+    font-size: 2.35rem !important;
+    margin-top: 0.1rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+  .timer-break-digits {
+    font-size: 2.1rem !important;
+  }
+  .timer-status-plaque {
+    padding: 0.15rem 1rem !important;
+    font-size: 0.78rem !important;
+  }
+  .hourglass-lg {
+    width: 92px;
+    height: 122px;
+  }
+  .hourglass-md {
+    width: 74px;
+    height: 98px;
+  }
+  .coffee-cup-box {
+    width: 60px;
+    height: 52px;
+  }
+  .grad-ornament-svg {
+    width: 120px;
+    height: 80px;
+  }
+  .grades-stack {
+    gap: 0.32rem !important;
+    margin-top: 0 !important;
+  }
+  .grade-card-btn {
+    padding: 0.32rem 0.58rem !important;
+  }
+  .grade-card-title {
+    font-size: 0.9rem !important;
+    line-height: 1.2 !important;
+  }
+  .grade-card-subj {
+    font-size: 0.8rem !important;
+    line-height: 1.2 !important;
+  }
+  .grade-card-teacher {
+    font-size: 0.66rem !important;
+    line-height: 1.15 !important;
+  }
+  .grade-subject-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .nav-icon-img {
+    width: 32px;
+    height: 32px;
+  }
+  .desktop-nav-btn {
+    padding: 0.26rem 0.65rem !important;
+  }
+  .desktop-nav-label {
+    font-size: 0.88rem !important;
+  }
+  .desktop-footer {
+    padding-top: 0.1rem !important;
+    padding-bottom: 0.1rem !important;
+  }
+  .footer-pill {
+    padding-top: 0.22rem !important;
+    padding-bottom: 0.22rem !important;
+    font-size: 0.82rem !important;
+  }
+}
