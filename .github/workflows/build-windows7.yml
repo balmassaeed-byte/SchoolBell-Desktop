@@ -1,0 +1,35 @@
+name: Build SchoolBell Windows 7 x64 Installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Windows 7 x64 installer
+        run: npm run build:win7:nsis
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolBell-Windows7-x64-Setup
+          path: release/*Win7-x64-Setup.exe
+          if-no-files-found: error
+          retention-days: 14
