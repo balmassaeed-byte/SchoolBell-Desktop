@@ -2,6 +2,9 @@ name: Build SchoolBell Windows 7 x64 Installer
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
